@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --js --tailwind --app --no-src-dir --import-alias \"@/*\" --eslint --no-turbopack --yes)",
+      "Bash(npx create-next-app@latest . --js --tailwind --app --no-src-dir --import-alias \"@/*\" --eslint --no-turbopack --yes --force)",
+      "Bash(mv \"C:/Users/dekka/OneDrive/Desktop/salondroz/CLAUDE_salon_droz.md\" \"C:/Users/dekka/OneDrive/Desktop/CLAUDE_salon_droz_backup.md\")"
+    ]
+  }
+}
