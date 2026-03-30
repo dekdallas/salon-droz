@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary:      #1C1007;
+  --color-secondary:    #8B1A1A;
+  --color-accent:       #C9A84C;
+  --color-surface:      #F5F0E8;
+  --color-surface-2:    #EDE7D9;
+  --color-text:         #1C1007;
+  --color-text-muted:   #6B5B4E;
+  --color-border:       #D4C5B0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-source-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  transition: filter 200ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  min-height: 52px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+.btn-ghost-gold {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  background-color: transparent;
+  transition: background-color 200ms ease, color 200ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  min-height: 52px;
+  text-decoration: none;
+}
+.btn-ghost-gold:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.btn-ghost-light {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background-color: transparent;
+  transition: border-color 200ms ease, background-color 200ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  min-height: 52px;
+  text-decoration: none;
+}
+.btn-ghost-light:hover {
+  border-color: var(--color-text);
+}
+
+.btn-ghost-dark {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  background-color: transparent;
+  transition: background-color 200ms ease, color 200ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.625rem 1.25rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+.btn-ghost-dark:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* Pulse animation for open indicator */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
 }
